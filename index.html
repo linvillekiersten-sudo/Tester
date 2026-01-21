@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halle — Art Portfolio</title>
+  <meta name="description" content="Halle's art portfolio — originals, prints, commissions, and contact." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131a;
+      --text:#f5f6fb;
+      --muted:#b7bccb;
+      --line:rgba(255,255,255,.10);
+      --accent:#a78bfa; /* lilac */
+      --accent2:#22d3ee; /* cyan */
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --max: 1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 10% 0%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, rgba(34,211,238,.18), transparent 60%),
+        radial-gradient(900px 700px at 40% 110%, rgba(167,139,250,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.4;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,12,16,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 22px; max-width:var(--max); margin:0 auto;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 26px rgba(167,139,250,.25);
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{
+      padding:9px 12px; border:1px solid transparent; border-radius:999px;
+      color:var(--muted);
+    }
+    .links a:hover{border-color:var(--line); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px; border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      box-shadow: none;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18)}
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, rgba(167,139,250,.95), rgba(34,211,238,.95));
+      color: #071018;
+      box-shadow: 0 18px 60px rgba(34,211,238,.18);
+    }
+    .btn.primary:hover{transform: translateY(-1px) scale(1.01)}
+    .hero{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:18px;
+      padding:38px 0 10px;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(17,19,26,.74);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-left{padding:26px}
+    .kicker{
+      color: var(--muted);
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(167,139,250,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.6px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 55ch;
+      margin-bottom: 18px;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .hero-right{
+      padding:18px;
+      display:grid;
+      grid-template-rows: 1fr auto;
+      gap:14px;
+    }
+    .preview{
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background:
+        radial-gradient(600px 300px at 10% 20%, rgba(167,139,250,.22), transparent 60%),
+        radial-gradient(500px 320px at 90% 80%, rgba(34,211,238,.18), transparent 65%),
+        rgba(255,255,255,.02);
+      display:flex; align-items:center; justify-content:center;
+      min-height: 260px;
+      position:relative;
+      overflow:hidden;
+    }
+    .preview::after{
+      content:"";
+      position:absolute; inset:-60px;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.08), transparent);
+      transform: rotate(10deg);
+      animation: sheen 4.8s infinite linear;
+      opacity:.45;
+    }
+    @keyframes sheen{
+      0%{transform: translateX(-40%) rotate(10deg)}
+      100%{transform: translateX(40%) rotate(10deg)}
+    }
+    .preview-inner{
+      position:relative; z-index:1;
+      text-align:center; padding:18px;
+    }
+    .preview-inner strong{display:block; font-size:18px}
+    .preview-inner span{color:var(--muted); font-size:14px}
+    .stats{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;
+    }
+    .stat{
+      padding:14px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat small{color:var(--muted)}
+    section{padding:28px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .section-title p{margin:0; color:var(--muted); font-size:14px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .about{grid-column: span 7}
+    .about .inner{padding:18px 20px}
+    .about p{color:var(--muted); margin:10px 0 0}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-size:13px; color:var(--muted);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px; border-radius:999px;
+    }
+    .services{grid-column: span 5}
+    .services .inner{padding:18px 20px}
+    .service{
+      display:flex; gap:10px; padding:12px 0;
+      border-top:1px solid var(--line);
+    }
+    .service:first-child{border-top:0}
+    .badge{
+      width:34px; height:34px; border-radius:12px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+    }
+    .service b{display:block}
+    .service span{color:var(--muted); font-size:13px}
+    .gallery{
+      grid-column: span 12;
+      padding:16px;
+    }
+    .tiles{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .tile{
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      position:relative;
+      min-height: 180px;
+    }
+    .tile .ph{
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:16px;
+      color:rgba(245,246,251,.9);
+    }
+    .tile .ph span{display:block; color:var(--muted); font-size:13px; margin-top:6px}
+    .tile:hover{transform: translateY(-1px)}
+    .tile{transition: transform .15s ease, background .15s ease}
+    .tile:nth-child(1){background: radial-gradient(600px 300px at 10% 20%, rgba(167,139,250,.25), transparent 60%), rgba(255,255,255,.03)}
+    .tile:nth-child(2){background: radial-gradient(600px 300px at 90% 20%, rgba(34,211,238,.22), transparent 60%), rgba(255,255,255,.03)}
+    .tile:nth-child(3){background: radial-gradient(600px 300px at 20% 90%, rgba(167,139,250,.18), transparent 60%), rgba(255,255,255,.03)}
+    .tile:nth-child(4){background: radial-gradient(600px 300px at 80% 80%, rgba(34,211,238,.18), transparent 60%), rgba(255,255,255,.03)}
+    .tile:nth-child(5){background: radial-gradient(600px 300px at 40% 30%, rgba(167,139,250,.18), transparent 60%), rgba(255,255,255,.03)}
+    .tile:nth-child(6){background: radial-gradient(600px 300px at 60% 70%, rgba(34,211,238,.16), transparent 60%), rgba(255,255,255,.03)}
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    .contact .inner{padding:18px 20px}
+    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, textarea:focus{border-color: rgba(167,139,250,.55)}
+    .footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+    .small-links{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+    .small-links a{color:var(--muted); border-bottom:1px dotted rgba(255,255,255,.22)}
+    .small-links a:hover{color:var(--text)}
+    @media (max-width: 880px){
+      .hero{grid-template-columns: 1fr; padding-top:22px}
+      .stats{grid-template-columns: repeat(3, 1fr)}
+      .about{grid-column: span 12}
+      .services{grid-column: span 12}
+      .tiles{grid-template-columns: repeat(2, 1fr)}
+      .contact{grid-template-columns: 1fr}
+      .links{display:none}
+    }
+    @media (max-width: 520px){
+      .tiles{grid-template-columns: 1fr}
+      .stats{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand" aria-label="Halle Art">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Halle <span style="color:var(--muted); font-weight:600;">• Art</span></div>
+      </div>
+      <div class="links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#commissions">Commissions</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn primary" href="#contact">Commission / Contact</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="card hero-left">
+        <div class="kicker"><span class="dot"></span> Original art • prints • commissions</div>
+        <h1>Halle’s Art — bold, emotional, and a little bit magic.</h1>
+        <p class="sub">
+          Welcome to my portfolio. I make pieces that feel like a story: expressive color,
+          clean composition, and details that reward a second look.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">View Featured Work</a>
+          <a class="btn" href="#commissions">Commission Info</a>
+          <a class="btn" href="#contact">Ask a Question</a>
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="preview" aria-label="Artwork preview area">
+          <div class="preview-inner">
+            <strong>Swap this with real images</strong>
+            <span>Add artwork files and replace the placeholders in the Gallery section.</span>
+          </div>
+        </div>
+        <div class="stats" aria-label="Quick stats">
+          <div class="stat"><b>✦</b><small>New work monthly</small></div>
+          <div class="stat"><b>Prints</b><small>Limited runs</small></div>
+          <div class="stat"><b>Custom</b><small>Commissions open</small></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="section-title">
+        <h2>Featured Work</h2>
+        <p>Click-to-zoom can be added later (easy).</p>
+      </div>
+
+      <div class="card gallery">
+        <div class="tiles">
+          <!-- Replace these tiles with <img src="yourfile.jpg" alt="..."> inside each .tile -->
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #1</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #2</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #3</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #4</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #5</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="ph">
+              <div>
+                <b>Artwork #6</b>
+                <span>Medium • year • short vibe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Halle</h2>
+        <p>A quick intro + what you make.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card about">
+          <div class="inner">
+            <b>Artist statement</b>
+            <p>
+              Hi, I’m Halle. I create artwork that blends emotion + design.
+              My work focuses on <i>light, texture, and storytelling</i>—whether it’s a character,
+              a moment, or a feeling you can’t explain but you <i>know</i>.
+            </p>
+            <div class="tags" aria-label="Tags">
+              <div class="tag">Illustration</div>
+              <div class="tag">Acrylic / Digital / Mixed</div>
+              <div class="tag">Portraits</div>
+              <div class="tag">Posters</div>
+              <div class="tag">Custom pieces</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card services" id="commissions">
+          <div class="inner">
+            <b>Commissions</b>
+            <div class="service">
+              <div class="badge">1</div>
+              <div>
+                <b>Send your idea</b>
+                <span>Reference photos + vibe + size.</span>
+              </div>
+            </div>
+            <div class="service">
+              <div class="badge">2</div>
+              <div>
+                <b>Get a quote</b>
+                <span>Price depends on complexity + timeline.</span>
+              </div>
+            </div>
+            <div class="service">
+              <div class="badge">3</div>
+              <div>
+                <b>Sketch → final</b>
+                <span>Approval checkpoint before finishing.</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="#contact">Request a Commission</a>
+              <a class="btn" href="#work">See Work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Fastest way: email or Instagram.</p>
+      </div>
+
+      <div class="contact">
+        <div class="card">
+          <div class="inner">
+            <b>Message Halle</b>
+            <p style="color:var(--muted); margin:8px 0 0;">
+              This form doesn’t send automatically (GitHub Pages can’t run a backend),
+              but it copies your message so you can paste it into email.
+            </p>
+
+            <label for="name">Name</label>
+            <input id="name" placeholder="Your name" />
+
+            <label for="email">Email</label>
+            <input id="email" placeholder="you@example.com" />
+
+            <label for="msg">What are you looking for?</label>
+            <textarea id="msg" placeholder="Tell me what you want: size, deadline, references, vibe..."></textarea>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn primary" id="copyBtn">Copy Message</button>
+              <a class="btn" id="mailtoBtn" href="#">Open Email</a>
+            </div>
+
+            <div id="copied" style="margin-top:10px; color:var(--muted); font-size:13px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="inner">
+            <b>Links</b>
+            <p style="color:var(--muted); margin:8px 0 14px;">
+              Replace these with Halle’s real handles.
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a class="btn" href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+              <a class="btn" href="https://tiktok.com/" target="_blank" rel="noreferrer">TikTok</a>
+              <a class="btn" href="#" id="emailLink">Email: halle@example.com</a>
+            </div>
+
+            <div style="border-top:1px solid var(--line); margin-top:14px; padding-top:14px;">
+              <b>Prints / Store</b>
+              <p style="color:var(--muted); margin:8px 0 10px;">
+                If you sell prints on Etsy/Shopify/Gumroad, link it here.
+              </p>
+              <a class="btn primary" href="#" id="storeLink">Shop Prints</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> Halle. All rights reserved.
+      <div class="small-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#commissions">Commissions</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ====== EDIT THESE ======
+    const HALLE_EMAIL = "halle@example.com";
+    const STORE_URL = "https://example.com"; // Etsy/Shopify/Gumroad link
+    const INSTAGRAM_URL = "https://instagram.com/";
+    const TIKTOK_URL = "https://tiktok.com/";
+
+    // ====== DO NOT TOUCH BELOW UNLESS YOU WANT ======
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const emailLink = document.getElementById("emailLink");
+    emailLink.textContent = "Email: " + HALLE_EMAIL;
+    emailLink.href = "mailto:" + HALLE_EMAIL;
+
+    document.querySelector('a[href="https://instagram.com/"]').href = INSTAGRAM_URL;
+    document.querySelector('a[href="https://tiktok.com/"]').href = TIKTOK_URL;
+
+    const storeLink = document.getElementById("storeLink");
+    storeLink.href = STORE_URL;
+
+    const copyBtn = document.getElementById("copyBtn");
+    const copied = document.getElementById("copied");
+    const mailtoBtn = document.getElementById("mailtoBtn");
+
+    function buildMessage() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const subject = encodeURIComponent("Art inquiry / commission request");
+      const bodyRaw =
+`Hi Halle!
+
+Name: ${name || "(not provided)"}
+Email: ${email || "(not provided)"}
+
+Message:
+${msg || "(no message yet)"}
+
+— Sent from your portfolio site`;
+      const body = encodeURIComponent(bodyRaw);
+
+      return { subject, body, bodyRaw };
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const { bodyRaw } = buildMessage();
+      try {
+        await navigator.clipboard.writeText(bodyRaw);
+        copied.textContent = "Copied ✅ Now paste it into your email or DM.";
+      } catch (e) {
+        copied.textContent = "Couldn’t auto-copy on this browser. Select the text and copy manually.";
+      }
+    });
+
+    mailtoBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const { subject, body } = buildMessage();
+      window.location.href = `mailto:${HALLE_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
